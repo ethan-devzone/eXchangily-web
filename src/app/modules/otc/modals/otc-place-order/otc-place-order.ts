@@ -10,6 +10,8 @@ import { FormBuilder } from '@angular/forms';
     styleUrls: ['./otc-place-order.css']
 })
 export class OtcPlaceOrderModal {
+    @Output() confirmed = new EventEmitter<number>();
+
     faAlipay = faAlipay;
     faCreditCard = faCreditCard;
     otcPlaceOrderForm = this.fb.group({
@@ -19,6 +21,8 @@ export class OtcPlaceOrderModal {
     });
     @ViewChild('otcPlaceOrderModal', {static: true}) public otcPlaceOrderModal: ModalDirective;
     methods: string[] = ['alipay', 'bank'];
+    
+
     constructor(private fb: FormBuilder) { }
     show() {
         this.otcPlaceOrderModal.show();
@@ -28,6 +32,9 @@ export class OtcPlaceOrderModal {
         this.otcPlaceOrderModal.hide();
     }    
     onSubmit() {
-        
+        this.hide();
+        console.log('1');
+        this.confirmed.emit(1);
+        console.log('2');
     }
 }
